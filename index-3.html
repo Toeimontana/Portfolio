@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montana Sinprasert — Senior UX/UI Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Poppins:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --serif: 'Prompt', sans-serif;
+      --sans: 'Poppins', sans-serif;
+      --ink: #f0efea;
+      --muted: #9a9991;
+      --hint: #5f5e58;
+      --surface: #111110;
+      --card-bg: #1a1917;
+      --border: rgba(255,255,255,0.08);
+      --accent: #4ecca3;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 2.5rem;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(17,17,16,0.9);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 17px;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-right { display: flex; gap: 2rem; align-items: center; }
+    .nav-right a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-right a:hover { color: var(--ink); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2.5rem 4rem;
+      max-width: 1000px;
+    }
+    .hero-intro {
+      font-size: 13px; color: var(--hint); letter-spacing: 0.04em;
+      margin-bottom: 1.5rem; font-weight: 400;
+    }
+    .hero-text {
+      font-family: var(--serif); font-size: clamp(36px, 5.5vw, 62px);
+      line-height: 1.1; font-weight: 400; letter-spacing: -0.02em;
+      color: var(--ink); margin-bottom: 2.5rem;
+    }
+    .hero-text em { font-style: italic; color: var(--accent); }
+    .hero-text .company {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-style: italic;
+    }
+    .hero-meta {
+      display: flex; align-items: center; gap: 2rem;
+      font-size: 13px; color: var(--muted);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--hint); font-weight: 500;
+      padding: 3.5rem 2.5rem 1.5rem;
+    }
+
+    hr { border: none; border-top: 0.5px solid var(--border); }
+
+    /* PROJECTS - full width cards */
+    .projects { padding: 0 0 2rem; }
+    .proj-card {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; border-top: 0.5px solid var(--border);
+      text-decoration: none; color: inherit;
+      transition: background 0.2s;
+    }
+    .proj-card:last-child { border-bottom: 0.5px solid var(--border); }
+    .proj-card:hover { background: var(--card-bg); }
+    .proj-card-left {
+      padding: 2.5rem 2.5rem;
+      border-right: 0.5px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .proj-card-right {
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 200px;
+    }
+    .proj-thumb {
+      width: 100%; aspect-ratio: 16/9; border-radius: 10px;
+      background: var(--card-bg); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      border: 0.5px solid var(--border);
+    }
+    .proj-card:hover .proj-thumb { background: #e8e7e2; }
+    .proj-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .proj-thumb-text { font-size: 11px; color: var(--hint); }
+    .proj-top { }
+    .proj-num { font-size: 11px; color: var(--hint); margin-bottom: 0.75rem; font-weight: 500; letter-spacing: 0.04em; }
+    .proj-name {
+      font-family: var(--serif); font-size: clamp(22px, 2.5vw, 30px);
+      line-height: 1.2; font-weight: 400; margin-bottom: 0.75rem;
+    }
+    .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 380px; }
+    .proj-bottom { margin-top: 2rem; }
+    .proj-tag {
+      font-size: 11px; color: var(--hint); font-weight: 500; letter-spacing: 0.04em;
+      background: transparent; padding: 4px 10px;
+      border: 0.5px solid var(--border); border-radius: 20px;
+    }
+
+    /* ABOUT */
+    .about-block {
+      max-width: 640px; padding: 0 2.5rem 4rem;
+    }
+    .about-block p {
+      font-size: 16px; color: var(--muted); line-height: 1.85; margin-bottom: 1.25rem;
+    }
+    .about-block strong { color: var(--ink); font-weight: 500; }
+
+    /* SKILLS */
+    .skills-block { padding: 0 2.5rem 4rem; }
+    .skills-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+    .skill-group-label {
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--hint); margin-bottom: 1rem;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 13px; padding: 5px 14px; border-radius: 20px;
+      border: 0.5px solid var(--border); color: var(--muted); background: var(--surface);
+    }
+    .pill.hi { background: #0d2e24; color: var(--accent); border-color: #1d5c45; }
+
+    /* EXPERIENCE */
+    .exp-block { padding: 0 2.5rem 4rem; }
+    .exp-item {
+      display: grid; grid-template-columns: 220px 1fr;
+      gap: 2rem; padding: 2.5rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .exp-item:first-child { padding-top: 0; }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-period { font-size: 12px; color: var(--hint); line-height: 1.6; }
+    .exp-co { font-size: 13px; font-weight: 500; color: var(--ink); margin-top: 4px; }
+    .exp-role { font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 0.75rem; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 13px; color: var(--muted); line-height: 1.75;
+      padding-left: 16px; position: relative; margin-bottom: 4px;
+    }
+    .exp-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--hint); }
+
+    /* CONTACT */
+    .contact-block { padding: 4rem 2.5rem 5rem; }
+    .contact-big {
+      font-family: var(--serif); font-size: clamp(32px, 5vw, 56px);
+      font-weight: 400; line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 2.5rem; max-width: 700px;
+    }
+    .contact-big em { font-style: italic; color: var(--accent); }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 500; padding: 12px 24px;
+      border-radius: 8px; text-decoration: none; transition: all 0.15s;
+    }
+    .contact-btn.dark {
+      background: var(--ink); color: #fff;
+    }
+    .contact-btn.dark:hover { opacity: 0.8; }
+    .contact-btn.outline {
+      background: transparent; color: var(--ink);
+      border: 0.5px solid rgba(0,0,0,0.2);
+    }
+    .contact-btn.outline:hover { background: var(--card-bg); }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--hint);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero { padding: 3rem 1.25rem 2.5rem; }
+      .proj-card { grid-template-columns: 1fr; }
+      .proj-card-left { padding: 1.75rem 1.25rem; border-right: none; border-bottom: 0.5px solid var(--border); }
+      .proj-card-right { padding: 1.25rem; min-height: 160px; }
+      .section-title { padding: 2.5rem 1.25rem 1rem; }
+      .about-block, .skills-block, .exp-block { padding: 0 1.25rem 2.5rem; }
+      .skills-row { grid-template-columns: 1fr; gap: 1.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .contact-block { padding: 3rem 1.25rem 4rem; }
+      footer { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">Montana Sinprasert</a>
+    <div class="nav-right">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-intro">Bangkok · Senior UX/UI Designer</p>
+    <h1 class="hero-text">
+      Hi, I'm Montana. I design digital products that <em>feel right</em> — balancing user needs, business goals, and real customer experience. Based in Bangkok, building meaningful things with product teams
+    </h1>
+    <div class="hero-meta">
+      <span><span class="dot"></span>Available for new opportunities</span>
+      <span>14 projects shipped</span>
+      <span>5+ years experience</span>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- PROJECTS -->
+  <div id="work">
+    <p class="section-title">Selected work</p>
+    <div class="projects">
+
+      <a class="proj-card" href="project-1.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">01</div>
+            <div class="proj-name">Service Design for BMX Park</div>
+            <div class="proj-desc">Enhancing activity and accessibility at Nong Bon Sports Center</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Service Design</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-2.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">02</div>
+            <div class="proj-name">Data Management — Restricts Share</div>
+            <div class="proj-desc">Improving access control and sharing permission flows in enterprise data platforms</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Enterprise UX</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-3.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">03</div>
+            <div class="proj-name">BAM Asset Survey System</div>
+            <div class="proj-desc">ระบบสำรวจทรัพย์มือสองเพื่อนำไปประเมินและโพสขาย</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">System Design</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-4.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">04</div>
+            <div class="proj-name">Improve UX Project Management</div>
+            <div class="proj-desc">Revamped the Data Management Center by consolidating dashboards into a single location to reduce search complexity</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Dashboard</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-5.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">05</div>
+            <div class="proj-name">Customer Data Platform</div>
+            <div class="proj-desc">ระบบเก็บรวบรวมข้อมูลลูกค้าเพื่อทำการตลาดแบบ automation</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">MarTech / CDP</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-6.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">06</div>
+            <div class="proj-name">Property & Facility Management System</div>
+            <div class="proj-desc">Unified platform managing customer services across residential, commercial, and industrial properties</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Platform</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-7.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">07</div>
+            <div class="proj-name">After-Hours Employee Access System</div>
+            <div class="proj-desc">End-to-end UX/UI for authorized technicians to securely access and complete tasks after mall closing</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Security UX</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-8.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">08</div>
+            <div class="proj-name">Donation System</div>
+            <div class="proj-desc">E-commerce platform for item and monetary donations — Ministry of Secondary Education</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Gov / E-commerce</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-9.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">09</div>
+            <div class="proj-name">Warehouse Stock Counting</div>
+            <div class="proj-desc">Efficient stock counting experience improving accuracy and operational convenience for warehouse users</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Operations</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-10.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">10</div>
+            <div class="proj-name">Debt Collection System</div>
+            <div class="proj-desc">Centralized platform streamlining debt recovery between financial institutions, back-office teams, and field officers</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Fintech</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-11.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">11</div>
+            <div class="proj-name">Self Provisioning</div>
+            <div class="proj-desc">การติดตั้ง compute เพื่อสร้าง storage สำหรับ multi-cloud และ on-premise</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Cloud / DevOps UX</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-12.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">12</div>
+            <div class="proj-name">E-learning Platform</div>
+            <div class="proj-desc">Web-based learning platform for rubber farmers with certificates and alternative knowledge pathways</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">EdTech</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-13.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">13</div>
+            <div class="proj-name">Digital Signage Kiosk</div>
+            <div class="proj-desc">Wayfinding kiosk for government offices — helping visitors navigate large, multi-entry facilities</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">Kiosk / Wayfinding</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="project-14.html">
+        <div class="proj-card-left">
+          <div class="proj-top">
+            <div class="proj-num">14</div>
+            <div class="proj-name">Event Tracking & Marketing System</div>
+            <div class="proj-desc">System for capturing and managing attendee data from live events</div>
+          </div>
+          <div class="proj-bottom"><span class="proj-tag">MarTech</span></div>
+        </div>
+        <div class="proj-card-right">
+          <div class="proj-thumb"><span class="proj-thumb-text">Add image</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ABOUT -->
+  <div id="about">
+    <p class="section-title">About</p>
+    <div class="about-block">
+      <p>I'm Montana, a <strong>Senior UX/UI Designer</strong> based in Bangkok. I design digital products that balance user needs, business goals, and customer experience — working closely with product teams to build solutions that are both useful and meaningful.</p>
+      <p>My work spans <strong>enterprise systems, fintech, government services, MarTech, and 0→1 products</strong>. I'm comfortable going deep into complex problem spaces and coming out with clear, considered design decisions.</p>
+      <p>Currently at <strong>Socket 9</strong>. Previously at Blendata, 1 MOBY, The Assistech, and Tabsoft. Studied Experience Design for Integrated Media at <strong>KMITL</strong>.</p>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- SKILLS -->
+  <p class="section-title">Skills & tools</p>
+  <div class="skills-block">
+    <div class="skills-row">
+      <div>
+        <div class="skill-group-label">Tools</div>
+        <div class="pills">
+          <span class="pill hi">Figma</span>
+          <span class="pill hi">Notion</span>
+          <span class="pill hi">Overflow</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Hard skills</div>
+        <div class="pills">
+          <span class="pill">Wireframing</span>
+          <span class="pill">Flowchart</span>
+          <span class="pill">Persona</span>
+          <span class="pill">User Research</span>
+          <span class="pill">UX Writing</span>
+          <span class="pill">Journey Map</span>
+          <span class="pill">Information Architecture</span>
+          <span class="pill">User Roles</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Soft skills</div>
+        <div class="pills">
+          <span class="pill">Creativity</span>
+          <span class="pill">Adaptability</span>
+          <span class="pill">Collaboration</span>
+          <span class="pill">Critical Thinking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- EXPERIENCE -->
+  <div id="experience">
+    <p class="section-title">Experience</p>
+    <div class="exp-block">
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-period">Jun 2025 – Present</div>
+          <div class="exp-co">Socket 9</div>
+        </div>
+        <div>
+          <div class="exp-role">Senior UX/UI Designer</div>
+          <ul class="exp-bullets">
+            <li>Designed complex enterprise and operational systems — debt collection, yacht management, e-learning, property management</li>
+            <li>Led product discovery and research, defining user problems and UX directions</li>
+            <li>Created retail and shopping mall digital experiences focusing on customer engagement</li>
+            <li>Pitched and presented design solutions to clients and stakeholders</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-period">Jul 2024 – Jun 2025</div>
+          <div class="exp-co">Blendata</div>
+        </div>
+        <div>
+          <div class="exp-role">UX/UI Designer</div>
+          <ul class="exp-bullets">
+            <li>Designed Blendata Enterprise — data ingestion, processing, and management platform</li>
+            <li>Conducted user interviews and designed self-provisioning modules for multi-cloud and on-premise storage</li>
+            <li>Researched competitor data platforms to inform design decisions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-period">Aug 2022 – Jul 2024</div>
+          <div class="exp-co">1 MOBY</div>
+        </div>
+        <div>
+          <div class="exp-role">UX/UI Designer</div>
+          <ul class="exp-bullets">
+            <li>Built CDP and MarTech products — Auto Segment, Know Your Customer, Automation Builder, Content Studio</li>
+            <li>Led usability testing and user journey mapping for new features</li>
+            <li>Built product design systems for CMS and LINE OA UX</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-period">2022</div>
+          <div class="exp-co">The Assistech</div>
+        </div>
+        <div>
+          <div class="exp-role">UX/UI Designer</div>
+          <ul class="exp-bullets">
+            <li>Designed restaurant service product (FOODGOOD) and HR tech projects</li>
+            <li>Created Rich Menu in LINE OA, designed smart office solutions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-period">2020 – 2022</div>
+          <div class="exp-co">Tabsoft</div>
+        </div>
+        <div>
+          <div class="exp-role">UX/UI Designer</div>
+          <ul class="exp-bullets">
+            <li>Designed queue systems for healthcare, restaurants, and financial institutions (F.A.S.T – Central Group)</li>
+            <li>Designed systems for government agencies</li>
+            <li>Conducted usability testing and provided actionable feedback to development teams</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-period">2016 – 2020</div>
+          <div class="exp-co">KMITL</div>
+        </div>
+        <div>
+          <div class="exp-role">Bachelor of Fine and Applied Arts — Experience Design for Integrated Media</div>
+          <ul class="exp-bullets">
+            <li>Thesis: Corporate Identity — promoting tourism culture of Lap Lae city, Uttaradit</li>
+            <li>Projects: Helmet borrowing system, kitchen appliance renting app, music event friend-finder app</li>
+            <li>Internship at Be Our Friend Studio</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- CONTACT -->
+  <div id="contact" class="contact-block">
+    <h2 class="contact-big">
+      Want to work together?<br>Let's build something <em>meaningful</em>
+    </h2>
+    <div class="contact-links">
+      <a class="contact-btn dark" href="mailto:your@email.com">your@email.com</a>
+      <a class="contact-btn outline" href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+      <a class="contact-btn outline" href="#" target="_blank">Figma Community</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>Montana Sinprasert © 2025</span>
+    <span>Senior UX/UI Designer · Bangkok</span>
+  </footer>
+
+</body>
+</html>
